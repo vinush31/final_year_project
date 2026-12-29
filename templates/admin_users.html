@@ -1,0 +1,195 @@
+{% extends "admin_layout.html" %}
+{% block admin_content %}
+
+<style>
+    /* --- Main Page Layout --- */
+    .management-header {
+        margin-bottom: 2rem;
+    }
+
+    .user-table-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        border: 1px solid #edf2f0;
+        overflow: hidden;
+    }
+
+    /* --- User Identity Styling --- */
+    .user-avatar {
+        width: 38px;
+        height: 38px;
+        background: #e9f5ee;
+        color: var(--accent-green);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.85rem;
+        margin-right: 12px;
+        border: 1px solid rgba(64, 145, 108, 0.1);
+    }
+
+    /* --- Table Design --- */
+    .table thead th {
+        background: #f8fbf9;
+        color: #636e72;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.8px;
+        padding: 1.2rem 1rem;
+        border-bottom: 1px solid #edf2f0;
+    }
+
+    .table tbody td {
+        padding: 1.1rem 1rem;
+        vertical-align: middle;
+        color: #2d3436;
+        border-bottom: 1px solid #f8fbf9;
+    }
+
+    .badge-active {
+        background-color: #e9f5ee;
+        color: var(--accent-green);
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* --- BUTTONS & HOVER FIX --- */
+    .btn-action {
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 8px 16px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    /* History Button */
+    .btn-view {
+        color: var(--primary-green) !important;
+        background-color: #f0f7f4;
+    }
+
+    .btn-view:hover {
+        background-color: var(--primary-green) !important;
+        color: #864b4b !important; /* CRITICAL: Makes text white */
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(27, 67, 50, 0.2);
+    }
+
+    /* Remove Button */
+    .btn-remove {
+        color: #d63031 !important;
+        background-color: #fff2f2;
+    }
+
+    .btn-remove:hover {
+        background-color: #d63031 !important;
+        color: #ffffff !important; /* CRITICAL: Makes text white */
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(214, 48, 49, 0.2);
+    }
+
+    /* Total Badge */
+    .total-badge {
+        background: var(--primary-green);
+        color: white;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    /* Smooth Fade-in Animation */
+    tbody tr {
+        animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="management-header d-flex justify-content-between align-items-center">
+        <div>
+            <h3 class="fw-bold mb-1" style="color: var(--primary-green);">User Management</h3>
+            <p class="text-muted mb-0">Control system access and monitor user diagnostics.</p>
+        </div>
+        <div class="total-badge shadow-sm">
+            <i class="bi bi-people-fill me-2"></i> {{ counts.users }} Users Registered
+        </div>
+    </div>
+
+    <div class="user-table-card mt-4">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">System ID</th>
+                        <th>User Profile</th>
+                        <th>Account Status</th>
+                        <th class="text-end pe-4">Control Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if data.list %}
+                        {% for u in data.list %}
+                        <tr>
+                            <td class="ps-4 text-muted">#{{ u.id }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="user-avatar">
+                                        {{ u.username[:1].upper() }}
+                                    </div>
+                                    <div>
+                                        <span class="fw-bold d-block">{{ u.username }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-active">
+                                    <i class="bi bi-check-circle-fill me-2"></i> Authorized
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="/admin/user/history/{{ u.id }}" class="btn-action btn-view">
+                                    <i class="bi bi-clock-history"></i> History
+                                </a>
+                                <form action="/admin/user/delete/{{ u.id }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn-action btn-remove" onclick="return confirm('Are you sure you want to remove this user?')">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+                                <div class="py-4">
+                                    <i class="bi bi-person-x d-block mb-3 text-muted" style="font-size: 3rem; opacity: 0.3;"></i>
+                                    <p class="text-muted fw-bold">No registered users found in the database.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

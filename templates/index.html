@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* Hero Section Styling */
+    .hero-wrapper {
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    .hero-card {
+        /* Added a very subtle light-green tint so it's not "stark" white */
+        background: #ffffff; 
+        border-radius: 30px;
+        padding: 4rem 2rem;
+        box-shadow: 0 20px 40px rgba(27, 67, 50, 0.08); /* Greenish shadow */
+        border: 1px solid #e9f5ee;
+    }
+
+    .hero-title {
+        font-weight: 800;
+        font-size: 3.5rem;
+        color: var(--primary-green); /* Deep Green */
+        margin-bottom: 1.5rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+        color: #4a4a4a; /* Darker grey for better readability */
+        max-width: 600px;
+        margin: 0 auto 2.5rem auto;
+        font-size: 1.15rem;
+        line-height: 1.6;
+    }
+
+    /* Fix for the "Invisible" Hover Text */
+    .btn-primary-custom {
+        background-color: var(--accent-green);
+        color: white !important;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary-custom:hover {
+        background-color: var(--primary-green); /* Darkens on hover */
+        color: #ffffff !important; /* Forces text to stay white */
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(27, 67, 50, 0.3);
+    }
+
+    .btn-outline-secondary {
+        border: 2px solid #dee2e6;
+        color: #4a4a4a;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-green) !important; /* Text turns green on hover */
+        border-color: var(--primary-green);
+    }
+
+    /* Feature Cards - Improved contrast */
+    .feature-box {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid #f0f0f0;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-10px);
+        background: #ffffff;
+        border-color: var(--accent-green);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        background: #e9f5ee;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .cta-btn {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        text-decoration: none;
+    }
+</style>
+
+<div class="hero-wrapper">
+    <div class="hero-card">
+        <span class="badge rounded-pill px-3 py-2 mb-3" style="background: #e9f5ee; color: #2d6a4f;">
+            Next-Gen Crop Protection
+        </span>
+        <h1 class="hero-title">Welcome to Plant Disease AI</h1>
+        <p class="hero-subtitle">
+            Identify leaf diseases instantly using <strong>Vision Transformers (ViT)</strong>. 
+            Our AI analyzes global patterns in crop images to provide high-accuracy diagnosis for farmers and researchers.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a href="/login" class="btn btn-primary-custom cta-btn">Get Started</a>
+            <a href="/admin-login" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 8px;">Admin Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-4">
+    <div class="col-md-4">
+        <div class="feature-box">
+            <div class="icon-circle">🔍</div>
+            <h5 class="fw-bold">ViT Detection</h5>
+            <p class="text-muted small">Moving beyond traditional CNNs, our Vision Transformer focuses on the relationship between all parts of the leaf for superior precision.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-box">
+            <div class="icon-circle">⚡</div>
+            <h5 class="fw-bold">Fast Analysis</h5>
+            <p class="text-muted small">Upload your image and receive results in under 2 seconds. Our models are optimized for real-time field use.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-box">
+            <div class="icon-circle">🛡️</div>
+            <h5 class="fw-bold">Early Warning</h5>
+            <p class="text-muted small">Identify subtle patterns of disease before they spread, allowing for targeted treatment and higher crop yields.</p>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5 p-5 rounded-4 text-white text-center" style="background: linear-gradient(45deg, #1b4332, #2d6a4f);">
+    <h3>Ready to test your crops?</h3>
+    <p class="opacity-75">Join our platform to manage your farm's health digitally.</p>
+    <a href="/register" class="btn btn-light mt-2 px-4 py-2 fw-bold" style="color: #1b4332; border-radius: 8px;">Create an Account</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,8 @@
+﻿myvenv/
+__pycache__/
+*.pyc
+vit_plant_model.pth
+data/
+instance/
+uploads/*
+!uploads/.gitkeep

@@ -1,0 +1,157 @@
+{% extends "admin_layout.html" %}
+{% block admin_content %}
+
+<style>
+    /* --- Page Header --- */
+    .history-header {
+        margin-bottom: 2rem;
+    }
+
+    .history-title {
+        font-weight: 800;
+        color: var(--primary-green);
+        letter-spacing: -0.5px;
+    }
+
+    /* --- Table Container --- */
+    .history-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        border: 1px solid #edf2f0;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    /* --- Table Styling --- */
+    .table thead th {
+        background: #f8fbf9;
+        color: #636e72;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        padding: 1.2rem 1rem;
+        border-bottom: 1px solid #edf2f0;
+    }
+
+    .table tbody td {
+        padding: 1.2rem 1rem;
+        vertical-align: middle;
+        color: #2d3436;
+        border-bottom: 1px solid #f8fbf9;
+    }
+
+    /* --- Dynamic Result Badges --- */
+    .badge-result {
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: capitalize;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* If Healthy */
+    .res-healthy { background: #e9f5ee; color: #2d6a4f; }
+    /* If Disease Detected (Default/General) */
+    .res-disease { background: #fff2f2; color: #d63031; }
+
+    /* --- User Identity --- */
+    .user-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+    }
+
+    .user-icon {
+        width: 30px;
+        height: 30px;
+        background: #f1f2f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        color: #636e72;
+        border: 1px solid #e0e0e0;
+    }
+
+    .timestamp {
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 600;
+        color: #636e72;
+        font-size: 0.85rem;
+    }
+
+    /* --- Hover Effect --- */
+    .table-hover tbody tr:hover {
+        background-color: #fcfdfd !important;
+        transition: background 0.2s ease;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="history-header d-flex justify-content-between align-items-end">
+        <div>
+            <h3 class="history-title">Global Prediction History</h3>
+            <p class="text-muted mb-0">Complete audit log of all leaf diagnostic requests across the network.</p>
+        </div>
+        <div class="text-end">
+            <span class="badge bg-white text-dark border px-3 py-2 shadow-sm" style="border-radius: 10px;">
+                <i class="bi bi-cpu-fill text-success me-2"></i>ViT Model Active
+            </span>
+        </div>
+    </div>
+
+    <div class="history-card mt-4">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">User Agent</th>
+                        <th>Diagnostic Result</th>
+                        <th class="text-end pe-4">Submission Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if data.list %}
+                        {% for p in data.list %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="user-pill">
+                                    <div class="user-icon">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    {{ p.username }}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-result {% if p.result|lower == 'healthy' %}res-healthy{% else %}res-disease{% endif %}">
+                                    <i class="bi {% if p.result|lower == 'healthy' %}bi-check-circle-fill{% else %}bi-exclamation-triangle-fill{% endif %}"></i>
+                                    {{ p.result }}
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <span class="timestamp">{{ p.date_posted }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center py-5">
+                                <i class="bi bi-folder2-open d-block mb-3 text-muted" style="font-size: 3rem; opacity: 0.3;"></i>
+                                <p class="text-muted">No prediction records found in the database.</p>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

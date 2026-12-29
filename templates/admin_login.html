@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .auth-wrapper {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+    }
+
+    .split-container {
+        display: flex;
+        flex-direction: row; 
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 1000px;
+        /* Forced height ensures the image side has space to show */
+        height: 600px; 
+        border: 1px solid #e0e0e0;
+    }
+
+    /* Left Side: Tech Leaf Image */
+    .image-side {
+        flex: 1.2;
+        /* Added a fallback color in case the image fails */
+        background-color: #1b4332; 
+        /* Using a very specific, high-compatibility Unsplash URL */
+        background-image: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=1000');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        height: 100%;
+    }
+
+    /* Darker overlay for Admin feel */
+    .image-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to left, rgba(27, 67, 50, 0.4), transparent);
+    }
+
+    /* Right Side: Admin Form */
+    .admin-side {
+        flex: 1;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #ffffff;
+    }
+
+    .admin-title {
+        font-weight: 800;
+        color: #1a1a1a;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-badge {
+        background: #f8f9fa;
+        color: #636e72;
+        border: 1px solid #dee2e6;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 1rem;
+        width: fit-content;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid #e0e0e0;
+        background-color: #fcfcfc;
+    }
+
+    .btn-admin {
+        background-color: #1a1a1a;
+        color: white !important;
+        font-weight: 700;
+        padding: 14px;
+        border-radius: 12px;
+        border: none;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .btn-admin:hover {
+        background-color: #2d6a4f; /* Turns primary green on hover */
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 992px) {
+        .image-side { display: none; }
+        .split-container { max-width: 480px; height: auto; }
+        .admin-side { padding: 3rem 2rem; }
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="split-container">
+        
+        <div class="image-side">
+            <div class="image-overlay"></div>
+        </div>
+
+        <div class="admin-side">
+            <div class="admin-badge">Secure Admin Access</div>
+            <h2 class="admin-title">Admin Login</h2>
+            <p class="text-muted small mb-4">Authorized personnel only.</p>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Admin ID" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-admin w-100">Login to Console</button>
+            </form>
+
+            <div class="mt-4 text-center">
+                <a href="/" class="text-decoration-none small text-muted">Back to Site</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

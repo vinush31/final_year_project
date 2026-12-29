@@ -1,0 +1,189 @@
+{% extends "admin_layout.html" %}
+{% block admin_content %}
+
+<style>
+    /* --- Header Styling --- */
+    .info-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .info-title {
+        font-weight: 800;
+        color: var(--primary-green);
+        letter-spacing: -0.5px;
+    }
+
+    /* --- Form Styling --- */
+    .info-card-form {
+        background: white;
+        border-radius: 20px;
+        border: 1px solid #e9f5ee;
+        box-shadow: 0 15px 40px rgba(27, 67, 50, 0.08);
+    }
+
+    .form-control-custom {
+        border-radius: 12px;
+        padding: 0.8rem 1rem;
+        border: 1px solid #e0e0e0;
+        background-color: #fcfcfc;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--accent-green);
+        box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        outline: none;
+    }
+
+    /* --- Article Card Styling --- */
+    .article-card {
+        background: white;
+        border-radius: 20px;
+        border: 1px solid #edf2f0;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .article-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+        border-color: var(--accent-green);
+    }
+
+    .article-title {
+        font-weight: 700;
+        color: var(--primary-green);
+        font-size: 1.25rem;
+    }
+
+    .article-meta {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #95a5a6;
+    }
+
+    .article-body {
+        color: #444;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* Limit preview to 3 lines */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* --- Buttons & Hover Fix --- */
+    .btn-add-info {
+        background-color: var(--primary-green);
+        color: #ffffff !important;
+        font-weight: 700;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+
+    .btn-publish {
+        background-color: var(--accent-green);
+        color: #ffffff !important;
+        font-weight: 700;
+        padding: 12px 25px;
+        border-radius: 10px;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-publish:hover {
+        background-color: var(--primary-green) !important;
+        color: #ffffff !important;
+        transform: scale(1.02);
+    }
+
+    .btn-edit {
+        color: var(--accent-green) !important;
+        background-color: #f0f7f4;
+        border: none;
+        font-weight: 700;
+        padding: 8px 18px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-edit:hover {
+        background-color: var(--accent-green) !important;
+        color: #b97f7f !important; /* Forces letters to be white on hover */
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="info-header d-flex justify-content-between align-items-center">
+        <div>
+            <h3 class="info-title">📖 Information Management</h3>
+            <p class="text-muted mb-0">Create and curate educational content for the farming community.</p>
+        </div>
+        <button class="btn btn-add-info shadow-sm" data-bs-toggle="collapse" data-bs-target="#infoForm">
+            <i class="bi bi-plus-lg me-1"></i> Create New Article
+        </button>
+    </div>
+
+    <div class="collapse mb-5" id="infoForm">
+        <div class="card info-card-form">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4" style="color: var(--primary-green);">New Educational Content</h5>
+                <form action="{{ url_for('save_info') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Article Title</label>
+                        <input type="text" name="title" class="form-control-custom w-100" placeholder="e.g. Identifying Early Signs of Leaf Rust" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Detailed Content</label>
+                        <textarea name="content" class="form-control-custom w-100" rows="6" placeholder="Provide clear, actionable advice for users..." required></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-publish">
+                            <i class="bi bi-cloud-arrow-up-fill me-2"></i>Publish to Library
+                        </button>
+                        <button type="button" class="btn btn-light text-muted fw-bold" data-bs-toggle="collapse" data-bs-target="#infoForm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        {% if data.info_list %}
+            {% for info in data.info_list %}
+            <div class="col-md-12 mb-4">
+                <div class="card article-card p-2">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="article-title mb-1">{{ info.title }}</h5>
+                                <span class="article-meta"><i class="bi bi-clock-history me-1"></i> Last Updated: {{ info.date_updated }}</span>
+                            </div>
+                            <span class="badge bg-light text-success border">Live</span>
+                        </div>
+                        <p class="article-body">
+                            {{ info.content }}
+                        </p>
+                        <hr class="opacity-10">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button class="btn btn-edit">
+                                <i class="bi bi-pencil-square me-2"></i>Edit Article
+                            </button>
+                            <small class="text-muted italic">ID: #INF-{{ loop.index }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-journal-x text-muted opacity-25" style="font-size: 4rem;"></i>
+                <p class="text-muted fw-bold mt-3">The knowledge library is currently empty.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
