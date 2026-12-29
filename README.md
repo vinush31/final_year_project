@@ -3,34 +3,30 @@
 
 ## 📌 Project Overview
 
-This project is an AI-powered web application designed to detect plant diseases using a Vision Transformer (ViT) deep learning model.
+This project is an AI-powered web application developed to detect plant diseases using a Vision Transformer (ViT) deep learning model.
 
 Users can upload plant leaf images through a web interface, and the trained model analyzes the images to predict the corresponding disease class.
 
-The application uses Flask for the backend, PyTorch for deep learning, and MySQL for database management.
+The application is developed using Python, Flask, PyTorch, and MySQL.
 
 ## ✨ Key Features
 
 - Plant disease detection using deep learning.
-- Vision Transformer (ViT) architecture.
-- Image upload and disease prediction.
+- Vision Transformer (ViT) model for image classification.
+- Image upload and prediction through a web interface.
 - User registration and login.
-- Admin dashboard.
-- MySQL database integration.
-- Web-based user interface.
+- Database integration using MySQL.
+- Admin dashboard for managing application data.
 
 ## 🛠️ Technologies Used
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Deep Learning | PyTorch, Vision Transformer |
-| Model Library | timm |
-| Backend | Flask |
-| Frontend | HTML, CSS, Bootstrap |
-| Image Processing | Pillow |
-| Database | MySQL |
-| Development Tools | VS Code, XAMPP |
+- **Programming Language:** Python
+- **Deep Learning:** PyTorch, Vision Transformer (ViT), timm
+- **Backend:** Flask
+- **Frontend:** HTML, CSS, Bootstrap
+- **Database:** MySQL
+- **Image Processing:** Pillow
+- **Development Tools:** VS Code, XAMPP
 
 ## 📂 Project Structure
 
@@ -42,28 +38,20 @@ final_year_project/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-├── vit_plant_model.pth
 │
 ├── templates/
-│   ├── admin_dashboard.html
-│   ├── admin_emergencies.html
-│   ├── admin_informations.html
-│   ├── admin_layout.html
-│   ├── admin_login.html
-│   ├── admin_predictions.html
-│   ├── admin_users.html
-│   ├── base.html
-│   ├── index.html
 │   ├── login.html
-│   ├── predict.html
-│   └── register.html
+│   ├── register.html
+│   └── other HTML files
 │
-├── instance/
 ├── uploads/
-└── data/
+├── instance/
+├── data/
+├── vit_plant_model.pth
+└── myvenv/
 ```
 
-**Note:** The trained model, dataset, uploaded images, and environment folders are excluded from this GitHub repository.
+**Note:** The trained model, dataset, virtual environment, and local application files are excluded from this GitHub repository.
 
 ## ⚙️ Installation and Setup
 
@@ -73,7 +61,7 @@ final_year_project/
 git clone https://github.com/vinush31/final_year_project.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the Project Folder
 
 ```bash
 cd final_year_project
@@ -87,7 +75,7 @@ python -m venv myvenv
 
 ### 4. Activate the Virtual Environment
 
-Windows:
+For Windows:
 
 ```bash
 myvenv\Scripts\activate
@@ -96,43 +84,35 @@ myvenv\Scripts\activate
 ### 5. Install Dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-**Note:** Install compatible PyTorch and Torchvision versions for your system if the default installation encounters compatibility issues.
+## 🗄️ Database Configuration
 
-### 6. Configure the Database
-
-1. Install and start XAMPP.
+1. Open XAMPP Control Panel.
 2. Start Apache and MySQL.
 3. Open phpMyAdmin.
-4. Create or import the database using `plant_db.sql`.
+4. Import the `plant_db.sql` file.
 5. Ensure the database name is `plant_db`.
 
-The current application configuration uses:
+Database configuration:
 
 ```python
-host="localhost"
-user="root"
-password=""
-database="plant_db"
+host = "localhost"
+user = "root"
+password = ""
+database = "plant_db"
 ```
 
-Update these settings in `app.py` if your MySQL credentials are different.
+## 🧠 Trained Model Setup
 
-### 7. Add the Trained Model
+The trained model file `vit_plant_model.pth` is not included in this repository because of its large file size.
 
-The trained model file is:
+Place the trained model file in the project root directory, alongside `app.py`, before running the application.
 
-```text
-vit_plant_model.pth
-```
+## 🚀 Run the Application
 
-Place the model file in the project's root directory, alongside `app.py`.
-
-The model is not included in this repository because of its large file size.
-
-### 8. Run the Application
+Execute the following command:
 
 ```bash
 python app.py
@@ -144,33 +124,43 @@ Open your browser and visit:
 http://127.0.0.1:5000/
 ```
 
-## 🧠 Deep Learning Architecture
+## 🔬 Model Architecture
 
-This project uses a Vision Transformer (ViT) model.
-
-Model architecture:
+The application follows this image classification workflow:
 
 ```text
-Input Leaf Image
-       |
+Input Plant Leaf Image
+          |
+          v
 Image Preprocessing
-       |
+          |
+          v
 Patch Embedding
-       |
+          |
+          v
 Vision Transformer
-       |
+          |
+          v
 Classification Layer
-       |
+          |
+          v
 Disease Prediction
 ```
 
-The model is configured with four output classes.
+### Supported Classes
 
-## 🚀 Future Enhancements
+- Blight
+- Common Rust
+- Gray Leaf Spot
+- Healthy
 
-- Expand support for additional crops and diseases.
-- Improve prediction accuracy using larger datasets.
-- Develop a mobile application.
-- Integrate explainable AI techniques.
-- Provide multilingual support for farmers.
+## 🔮 Future Enhancements
+
+- Support for additional crop varieties.
+- Integration of explainable AI techniques.
+- Mobile application development.
+- Improved model accuracy and performance.
+- Real-time plant disease monitoring.
+
+
 
